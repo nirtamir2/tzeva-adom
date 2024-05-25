@@ -317,7 +317,7 @@ function InnerApp(props: IProps) {
 
   const hasNoAlerts =
     alertsQuery.isPending ||
-    (alertsQuery.isSuccess && isString(alertsQuery.data));
+    (alertsQuery.isSuccess && alertsQuery.data.data.length === 0);
 
   const alertsCount =
     alertsQuery.isSuccess && !isString(alertsQuery.data)
@@ -340,7 +340,7 @@ function InnerApp(props: IProps) {
 
   const additionalTitle =
     alertsQuery.isSuccess &&
-    !isString(alertsQuery.data) &&
+    alertsQuery.data.data.length > 0 &&
     alertsQuery.data.title !== "ירי רקטות וטילים"
       ? alertsQuery.data.title
       : null;
